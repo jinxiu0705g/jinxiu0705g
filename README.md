@@ -35,3 +35,9 @@
 **回测决策时，宏观数据真的已经公布了吗？** 在同一组合成数据上，对比按公布时间交易、固定仓位和故意提前取数三条路径。每笔调仓都保留了当时使用的观测期和可用期。
 
 [查看对照曲线](https://github.com/jinxiu0705g/regime-lab/blob/main/output/nav.svg) · [时间隔离测试](https://github.com/jinxiu0705g/regime-lab/blob/main/test_backtest.py) · Python
+
+### [Growth Prompts · 自我精进提示词库](https://github.com/jinxiu0705g/growth-prompts)　·　[在线填写 ↗](https://jinxiu0705g.github.io/growth-prompts/)
+
+**两组均分相差 4 分，就能写成「显著提高」吗？** 试试论文审查模板，看看证据能支持哪一步。另有提示词改写、每日学习、科研选题和中文润色，每篇都附输入示例和检查方法。
+
+[论文审查示例](https://jinxiu0705g.github.io/growth-prompts/#evidence-audit) · [每日学习记录](https://github.com/jinxiu0705g/growth-prompts/blob/main/examples/learning-log.md) · CC BY-NC-SA 4.0
