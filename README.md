@@ -1,43 +1,38 @@
-## Selected projects
+# Gao Jinxiu · 北京大学计算机专业学生
 
-我做大模型后训练和 Agent 评测，也喜欢把日常遇到的问题做成小工具。下面的项目都能在本地用 CPU 运行。
+我关注大模型后训练、Agent 评测和量化研究。做实验时，我习惯先找一个能手算的例子，再写测试、跑对照，看看结论在真实数据上是否还成立。
 
-### [和好局 · HeHao](https://github.com/jinxiu0705g/HeHao)　·　[在线调停室 ↗](https://jinxiu0705g.github.io/HeHao/)
+欢迎交流算法实习和科研合作机会。可以在 [GitHub Issues](https://github.com/jinxiu0705g/jinxiu0705g/issues) 留言，也可以直接在对应项目里讨论。
 
-<img src="birds.svg" align="right" width="136" alt="坐在同一根树枝上的两只小鸟">
+## 研究与工程
 
-**一个人迟到了，另一个人说了重话，谁该先道歉？** 分开看事情和表达，给双方各写一句可以说出口的话。支持微信文本导入，默认在浏览器里处理，也可以在本机接入模型。
+### [GRPO under a microscope](https://github.com/jinxiu0705g/grpo_reproduce)　·　LLM 后训练
 
-[街坊评理体验](https://jinxiu0705g.github.io/HeHao/#jury) · [调停规则](https://github.com/jinxiu0705g/HeHao/blob/main/docs/mediate.js) · JavaScript / Node.js
+**放宽裁剪上限，哪些 token 的梯度会改变？** 概率比为 1.24 时，一个最小例子中的损失梯度从 0 变为 −0.62。把同一个目标函数用在 Qwen2.5-0.5B-Instruct 与 GSM8K 上，比较两种裁剪上界、两种损失聚合方式和三个配对种子。完整实验结果待汇总。
 
-### [ML Code From Scratch](https://github.com/jinxiu0705g/ml-code-from-scratch)
+[梯度对照](https://github.com/jinxiu0705g/grpo_reproduce/blob/main/README.zh-CN.md) · [单卡实验方案](https://github.com/jinxiu0705g/grpo_reproduce/tree/main/llm) · [训练代码](https://github.com/jinxiu0705g/grpo_reproduce/blob/main/llm/train.py)
 
-**Top-k 在算法题和大模型解码里有什么不同？** 用小根堆处理数据流，再用词表掩码处理并列分数。28 道 PyTorch 手写练习配有 46 个测试，覆盖 Softmax、KL 散度、生成采样、注意力与后训练。
+### [TraceLens](https://github.com/jinxiu0705g/TraceLens)　·　Agent 评测
 
-[概率与损失](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/basics.py) · [Top-k 与采样](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/decoding.py) · [Attention](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/attention.py) · [RL](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/alignment.py) · [生成练习](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/practice.py)
+**工具报错，任务一定失败吗？** 我分析了 τ-bench 的 200 条航空客服历史轨迹。36 条含有工具报错，其中 9 条最终成功。在线调试台能导入 OpenTelemetry JSON，回放并行调用，检查重试和引用错位。
 
-### [TraceLens](https://github.com/jinxiu0705g/TraceLens)　·　[在线体验 ↗](https://jinxiu0705g.github.io/TraceLens/)
+[回放并行示例 ↗](https://jinxiu0705g.github.io/TraceLens/#parallel) · [失败统计](https://github.com/jinxiu0705g/TraceLens#error-signals-on-real-trajectories) · [OTLP 适配器](https://github.com/jinxiu0705g/TraceLens/blob/main/docs/otel.js)
 
-[![TraceLens 模拟耗时。首次成功 572 毫秒，重试成功 1492 毫秒。](latency.svg)](https://jinxiu0705g.github.io/TraceLens/)
+### [ML Code From Scratch](https://github.com/jinxiu0705g/ml-code-from-scratch)　·　算法实现
 
-**检索成功，回答的引用就可靠吗？** 选择「引用错位」，点「运行模拟」，在时间线上对比检索返回的文档和回复的引用。
+**分块计算注意力，如何保证输出和梯度不变？** 29 道 PyTorch 手写题、49 项测试，从 Softmax、KL 散度和 Top-k 采样，到 RoPE、GQA、分块注意力和策略优化。每题可以生成一份留空练习。
 
-[诊断逻辑](https://github.com/jinxiu0705g/TraceLens/blob/main/docs/engine.js) · [示例轨迹](https://github.com/jinxiu0705g/TraceLens/blob/main/examples/retry.json) · JavaScript
+[逐题索引](https://github.com/jinxiu0705g/ml-code-from-scratch#exercise-index) · [中文练习指南](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/README.zh-CN.md) · [分块注意力](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/attention.py)
 
-### [GRPO under a microscope](https://github.com/jinxiu0705g/grpo_reproduce)
+### [Regime Lab](https://github.com/jinxiu0705g/regime-lab)　·　量化研究
 
-**放宽裁剪上限，哪一步的梯度会改变？** 从两个回答的手算例子出发，用 PyTorch 验证梯度，再用 10 组配对随机种子检查微型策略训练的结果。
+**如果只替换后来修订的数字，过去的决策会改变几次？** 用 36 个月末的 ALFRED 失业率快照重建当时可见的信息。在 35 个持有区间中，6 期的目标仓位随数据修订而改变。
 
-[目标函数](https://github.com/jinxiu0705g/grpo_reproduce/blob/main/objective.py) · [训练与对照实验](https://github.com/jinxiu0705g/grpo_reproduce/blob/main/experiment.py) · Python / PyTorch
+[仓位对照图](https://github.com/jinxiu0705g/regime-lab/blob/main/output/revisions.svg) · [逐期审计表](https://github.com/jinxiu0705g/regime-lab/blob/main/output/vintages.csv) · [复现代码](https://github.com/jinxiu0705g/regime-lab/blob/main/vintages.py)
 
-### [Regime Lab](https://github.com/jinxiu0705g/regime-lab)
+## 个人作品
 
-**回测决策时，宏观数据真的已经公布了吗？** 在同一组合成数据上，对比按公布时间交易、固定仓位和故意提前取数三条路径。每笔调仓都保留了当时使用的观测期和可用期。
+<img src="birds.svg" align="right" width="105" alt="坐在同一根树枝上的两只小鸟">
 
-[查看对照曲线](https://github.com/jinxiu0705g/regime-lab/blob/main/output/nav.svg) · [时间隔离测试](https://github.com/jinxiu0705g/regime-lab/blob/main/test_backtest.py) · Python
-
-### [Growth Prompts · 自我精进提示词库](https://github.com/jinxiu0705g/growth-prompts)　·　[在线填写 ↗](https://jinxiu0705g.github.io/growth-prompts/)
-
-**两组均分相差 4 分，就能写成「显著提高」吗？** 试试论文审查模板，看看证据能支持哪一步。另有提示词改写、每日学习、科研选题和中文润色，每篇都附输入示例和检查方法。
-
-[论文审查示例](https://jinxiu0705g.github.io/growth-prompts/#evidence-audit) · [每日学习记录](https://github.com/jinxiu0705g/growth-prompts/blob/main/examples/learning-log.md) · CC BY-NC-SA 4.0
+- [和好局 · HeHao](https://github.com/jinxiu0705g/HeHao)　把争执中的行为和表达分开看，帮双方写一句可以说出口的话。[在线调停室 ↗](https://jinxiu0705g.github.io/HeHao/)
+- [Growth Prompts](https://github.com/jinxiu0705g/growth-prompts)　从澄清需求、每日学习到科研选题和论文证据审查。[在线提示词库 ↗](https://jinxiu0705g.github.io/growth-prompts/)
