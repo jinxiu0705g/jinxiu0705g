@@ -1,10 +1,10 @@
-## Gao Jinxiu
+## Selected projects
 
-Computer Science at Peking University · LLM post-training, agent evaluation and quantitative research
-
-我喜欢把模型和系统里的问题拆成能复现的小实验。下面三个项目分别从一次失败的工具调用、一个梯度和一条带时间戳的信号开始。
+我用小实验研究大模型训练、Agent 可靠性和量化回测。每个项目都能在本地运行，无需 GPU 或 API 密钥。
 
 ### [TraceLens](https://github.com/jinxiu0705g/TraceLens)　·　[在线体验 ↗](https://jinxiu0705g.github.io/TraceLens/)
+
+[![TraceLens 模拟耗时。首次成功 572 毫秒，重试成功 1492 毫秒。](latency.svg)](https://jinxiu0705g.github.io/TraceLens/)
 
 **检索成功，回答的引用就可靠吗？** 选择「引用错位」，点「运行模拟」，在时间线上对比检索返回的文档和回复的引用。也可以导入自己的 JSON 轨迹，在浏览器本地逐步检查。
 
