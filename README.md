@@ -10,11 +10,11 @@
 
 [街坊评理体验](https://jinxiu0705g.github.io/HeHao/#jury) · [调停规则](https://github.com/jinxiu0705g/HeHao/blob/main/docs/mediate.js) · JavaScript / Node.js
 
-### [Attention & RL from scratch](https://github.com/jinxiu0705g/ml-code-from-scratch)
+### [ML Code From Scratch](https://github.com/jinxiu0705g/ml-code-from-scratch)
 
-**带 KV Cache 分块解码，能和整段前向算出相同结果吗？** 把常练的 PyTorch 手写题整理成 16 道留空练习和 22 个测试，覆盖注意力、位置编码、偏好优化和策略梯度。
+**Top-k 在算法题和大模型解码里有什么不同？** 用小根堆处理数据流，再用词表掩码处理并列分数。28 道 PyTorch 手写练习配有 46 个测试，覆盖 Softmax、KL 散度、生成采样、注意力与后训练。
 
-[Attention 实现](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/attention.py) · [RL 目标函数](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/alignment.py) · [生成练习](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/practice.py)
+[概率与损失](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/basics.py) · [Top-k 与采样](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/decoding.py) · [Attention](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/attention.py) · [RL](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/alignment.py) · [生成练习](https://github.com/jinxiu0705g/ml-code-from-scratch/blob/main/practice.py)
 
 ### [TraceLens](https://github.com/jinxiu0705g/TraceLens)　·　[在线体验 ↗](https://jinxiu0705g.github.io/TraceLens/)
 
