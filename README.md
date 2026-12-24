@@ -8,9 +8,13 @@
 
 ### [GRPO under a microscope](https://github.com/jinxiu0705g/grpo_reproduce)　·　LLM 后训练
 
-**放宽裁剪上限，哪些 token 的梯度会改变？** 概率比为 1.24 时，一个最小例子中的损失梯度从 0 变为 −0.62。把同一个目标函数用在 Qwen2.5-0.5B-Instruct 与 GSM8K 上，比较两种裁剪上界、两种损失聚合方式和三个配对种子。完整实验结果待汇总。
+**放宽 GRPO 裁剪上界，能多答对几道题吗？** 我在单张 A800 上用 Qwen2.5-0.5B-Instruct 跑了 12 次 GSM8K 训练。把两种损失聚合方式等权平均，上界从 1.20 放宽到 1.28 后，三个种子的测试准确率都略有下降，平均下降 **0.52 个百分点**。
 
-[梯度对照](https://github.com/jinxiu0705g/grpo_reproduce/blob/main/README.zh-CN.md) · [单卡实验方案](https://github.com/jinxiu0705g/grpo_reproduce/tree/main/llm) · [训练代码](https://github.com/jinxiu0705g/grpo_reproduce/blob/main/llm/train.py)
+[![左图为训练奖励曲线，右图为四种配置在第 150 步的测试准确率，每行三个点对应三个种子](grpo-gsm8k.png)](https://github.com/jinxiu0705g/grpo_reproduce/blob/main/llm/results/README.zh-CN.md)
+
+在 1,319 道测试题上，模型初始准确率为 31.54%。上界 1.20、按 token 平均的配置取得最高均值 **50.97%**。与相同上界下按回答平均相比，三个种子分别净多答对 10 题、少答对 2 题、多答对 15 题。
+
+[中文实验分析](https://github.com/jinxiu0705g/grpo_reproduce/blob/main/llm/results/README.zh-CN.md) · [训练曲线](https://github.com/jinxiu0705g/grpo_reproduce/blob/main/llm/results/training.png) · [12 组记录](https://github.com/jinxiu0705g/grpo_reproduce/tree/main/llm/results/records) · [训练代码](https://github.com/jinxiu0705g/grpo_reproduce/blob/5676e67b16c4b406a2b9b0f9d31be20c6cdcd514/llm/train.py)
 
 ### [TraceLens](https://github.com/jinxiu0705g/TraceLens)　·　Agent 评测
 
